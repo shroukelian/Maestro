@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المايسترو للرياضة | المتجر المتكامل</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- زر واتساب العائم -->
+    <a href="https://wa.me/96892111393" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <div class="logo-area">
+            <!-- اللوجو هنا بجانب الاسم -->
+            <img src="images/logo.png" alt="لوجو المايسترو للرياضة" class="main-logo">
+
+            <div class="text-group">
+                <h1>المايسترو للرياضة</h1>
+                <p><i class="fas fa-map-marker-alt"></i> سلطنة عمان - جعلان بني بوعلي</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- شريط الشحن -->
+        <div class="shipping-bar">
+            <marquee behavior="scroll" direction="right">
+                🚚 يوجد شحن لجميع الولايات ودول الخليج .. المايسترو للرياضة .. تميز باختيارك 🚚
+            </marquee>
+        </div>
+
+        <!-- الصفحة الرئيسية (المربع الأخضر) -->
+        <section id="home-screen" class="active-screen">
+            <div class="hero-gate" onclick="toggleView('categories')">
+                <div class="gate-content">
+                    <i class="fas fa-cut"></i>
+                    <h2>تفصيل وخياطة الملابس الرياضية</h2>
+                    <p>انقر هنا لاستعراض الموديلات والأقسام</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة الأقسام الخمسة -->
+        <section id="categories-screen" class="hidden">
+            <div class="container">
+                <h2 class="section-title">اختر القسم المطلوب</h2>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="loadCategory('بدلات')">
+                        <div class="cat-icon blue"><i class="fas fa-tshirt"></i></div>
+                        <span>تفصيل بدلة رياضية</span>
+                    </div>
+                    <div class="category-card" onclick="loadCategory('بنطلونات')">
+                        <div class="cat-icon green"><i class="fas fa-running"></i></div>
+                        <span>تفصيل بنطلون</span>
+                    </div>
+                    <div class="category-card" onclick="loadCategory('فالينات')">
+                        <div class="cat-icon blue"><i class="fas fa-shirt"></i></div>
+                        <span>تفصيل فالينة</span>
+                    </div>
+                    <div class="category-card" onclick="loadCategory('شورتات')">
+                        <div class="cat-icon green"><i class="fas fa-user-ninja"></i></div>
+                        <span>تفصيل شورت رياضي</span>
+                    </div>
+                    <div class="category-card" onclick="loadCategory('جاكيتات')">
+                        <div class="cat-icon blue"><i class="fas fa-mitten"></i></div>
+                        <span>تفصيل جاكيت</span>
+                    </div>
+                </div>
+                <button class="back-link" onclick="toggleView('home')">العودة للرئيسية</button>
+            </div>
+        </section>
+
+        <!-- صفحة عرض الموديلات -->
+        <section id="shop-screen" class="hidden">
+            <div class="container">
+                <div class="shop-header">
+                    <h2 id="cat-display-name" class="section-title">موديلات</h2>
+                    <button class="back-btn-small" onclick="toggleView('categories')"><i class="fas fa-arrow-right"></i>
+                        رجوع</button>
+                </div>
+                <div id="products-list" class="products-grid">
+                    <!-- الموديلات تظهر هنا برمجياً -->
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="feature-item">
+                <i class="fas fa-award"></i>
+                <h4>جودة ملكية</h4>
+                <p>أفضل الخامات العمانية</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-bolt"></i>
+                <h4>سرعة في التنفيذ</h4>
+                <p>دقة ومواعيد منضبطة</p>
+            </div>
+        </section>
+
+        <!-- زر انستجرام المطور -->
+        <section class="social-section">
+            <a href="https://www.instagram.com/almystro_sport" target="_blank" class="insta-btn-premium">
+                <i class="fab fa-instagram"></i>
+                <span>تابعونا على انستجرام (جديد الموديلات)</span>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <!-- <div class="footer-links">
+            <a href="https://www.instagram.com/almystro_sport" target="_blank"><i class="fab fa-instagram"></i>
+                انستجرام</a>
+        </div> -->
+        <p>© 2024 المايسترو للرياضة - جعلان بني بوعلي</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
