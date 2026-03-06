@@ -18,9 +18,7 @@
 
     <header>
         <div class="logo-area">
-            <!-- اللوجو هنا بجانب الاسم -->
-            <img src="images/logo.png" alt="لوجو المايسترو للرياضة" class="main-logo">
-
+            <img src="images/logo.png" alt="لوجو المايسترو للرياضة" class="main-logo" onerror="this.style.display='none'">
             <div class="text-group">
                 <h1>المايسترو للرياضة</h1>
                 <p><i class="fas fa-map-marker-alt"></i> سلطنة عمان - جعلان بني بوعلي</p>
@@ -29,7 +27,6 @@
     </header>
 
     <main>
-        <!-- شريط الشحن -->
         <div class="shipping-bar">
             <marquee behavior="scroll" direction="right">
                 🚚 يوجد شحن لجميع الولايات ودول الخليج .. المايسترو للرياضة .. تميز باختيارك 🚚
@@ -51,29 +48,10 @@
         <section id="categories-screen" class="hidden">
             <div class="container">
                 <h2 class="section-title">اختر القسم المطلوب</h2>
-                <div class="categories-grid">
-                    <div class="category-card" onclick="loadCategory('بدلات')">
-                        <div class="cat-icon blue"><i class="fas fa-tshirt"></i></div>
-                        <span>تفصيل بدلة رياضية</span>
-                    </div>
-                    <div class="category-card" onclick="loadCategory('بنطلونات')">
-                        <div class="cat-icon green"><i class="fas fa-running"></i></div>
-                        <span>تفصيل بنطلون</span>
-                    </div>
-                    <div class="category-card" onclick="loadCategory('فالينات')">
-                        <div class="cat-icon blue"><i class="fas fa-shirt"></i></div>
-                        <span>تفصيل فالينة</span>
-                    </div>
-                    <div class="category-card" onclick="loadCategory('شورتات')">
-                        <div class="cat-icon green"><i class="fas fa-user-ninja"></i></div>
-                        <span>تفصيل شورت رياضي</span>
-                    </div>
-                    <div class="category-card" onclick="loadCategory('جاكيتات')">
-                        <div class="cat-icon blue"><i class="fas fa-mitten"></i></div>
-                        <span>تفصيل جاكيت</span>
-                    </div>
+                <div class="categories-grid" id="categories-render">
+                    <!-- يتم توليدها بواسطة JS -->
                 </div>
-                <button class="back-link" onclick="toggleView('home')">العودة للرئيسية</button>
+                <button class="back-btn-small " style="margin-top: 9px;" onclick="toggleView('home')">العودة للرئيسية</button>
             </div>
         </section>
 
@@ -82,8 +60,7 @@
             <div class="container">
                 <div class="shop-header">
                     <h2 id="cat-display-name" class="section-title">موديلات</h2>
-                    <button class="back-btn-small" onclick="toggleView('categories')"><i class="fas fa-arrow-right"></i>
-                        رجوع</button>
+                    <button class="back-btn-small" onclick="toggleView('categories')"><i class="fas fa-arrow-right"></i> رجوع</button>
                 </div>
                 <div id="products-list" class="products-grid">
                     <!-- الموديلات تظهر هنا برمجياً -->
@@ -91,11 +68,55 @@
             </div>
         </section>
 
+        <!-- نافذة رحلة الطلب (Modal) -->
+        <div id="order-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <h2 id="modal-item-name">تفاصيل التفصيل</h2>
+                
+                <div class="order-form-body">
+                    <div class="form-section">
+                        <label><i class="fas fa-ruler-combined"></i> القياسات والملاحظات:</label>
+                        <textarea id="order-notes" placeholder="ادخل قياساتك (الطول، الصدر، الخصر..) أو أي ملاحظات إضافية"></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <label><i class="fas fa-camera"></i> أرفق صورة للموديل المفضل (اختياري):</label>
+                        <input type="file" id="order-image" accept="image/*">
+                    </div>
+
+                    <div class="form-section">
+                        <label><i class="fas fa-scroll"></i> نوع القماش:</label>
+                        <select id="fabric-select" onchange="calculateFinalPrice()">
+                            <option value="0" selected>قماش رياضي قياسي (سعره مع الموديل)</option>
+                            <option value="3">قماش ديواني ملكي (+3 ريال)</option>
+                            <option value="5">قماش نخب أول أصلي (+5 ريال)</option>
+                            <option value="2">قماش تبريد مسامي (+2 ريال)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-section coupon-row">
+                        <input type="text" id="coupon-input" placeholder="كود الخصم">
+                        <button onclick="applyCoupon()">تطبيق</button>
+                    </div>
+
+                    <div class="order-summary">
+                        <div class="summary-item">موعد الاستلام المتوقع: <span id="delivery-date">--/--/----</span></div>
+                        <div class="summary-item total">الإجمالي النهائي: <span id="total-price-display">0</span> ريال</div>
+                    </div>
+
+                    <button class="whatsapp-confirm-btn" onclick="sendOrderToWA()">
+                        <i class="fab fa-whatsapp"></i> تأكيد الطلب والدفع عبر واتساب
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <section class="features-section">
             <div class="feature-item">
                 <i class="fas fa-award"></i>
                 <h4>جودة ملكية</h4>
-                <p>أفضل الخامات العمانية</p>
+                <p>أفضل الخامات العالمية</p>
             </div>
             <div class="feature-item">
                 <i class="fas fa-bolt"></i>
@@ -104,7 +125,6 @@
             </div>
         </section>
 
-        <!-- زر انستجرام المطور -->
         <section class="social-section">
             <a href="https://www.instagram.com/almystro_sport" target="_blank" class="insta-btn-premium">
                 <i class="fab fa-instagram"></i>
@@ -114,14 +134,9 @@
     </main>
 
     <footer>
-        <!-- <div class="footer-links">
-            <a href="https://www.instagram.com/almystro_sport" target="_blank"><i class="fab fa-instagram"></i>
-                انستجرام</a>
-        </div> -->
         <p>© 2024 المايسترو للرياضة - جعلان بني بوعلي</p>
     </footer>
 
     <script src="script.js"></script>
 </body>
-
 </html>
