@@ -1,4 +1,3 @@
-// --- إدارة المتجر ---
 const inventory = {
     "بدلات": [
         { name: "بدلة كلاسيك ذهبي", price: 15, img: "images/p1.webp" },
